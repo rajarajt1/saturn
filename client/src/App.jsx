@@ -33,6 +33,7 @@ function App() {
       <ScrollToTop />
       
       {/* Space Theme Background Layers */}
+      <div className="space-background"></div>
       <div className="starry-overlay"></div>
       <div className="cyber-grid"></div>
       

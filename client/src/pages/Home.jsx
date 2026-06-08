@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Terminal, Smartphone, Cpu, Palette, LineChart, Layers, GraduationCap, CheckCircle2, Star, Sparkles } from 'lucide-react';
-import saturnImg from '../assets/saturn.jpg';
-import blackholeImg from '../assets/blackhole.jpg';
+import { ArrowRight, Terminal, Smartphone, Cpu, Palette, LineChart, Layers, GraduationCap, CheckCircle2 } from 'lucide-react';
+
+// 3D Canvas Components
+import SaturnHeroCanvas from '../components/SaturnHeroCanvas';
+import BlackholeCanvas from '../components/BlackholeCanvas';
 
 const Home = () => {
   const services = [
@@ -28,14 +30,46 @@ const Home = () => {
     { title: "SaturnVault", status: "Coming Soon", desc: "Privacy-centric self-hosted knowledge retriever for secure document querying using private LLMs." }
   ];
 
+  // IntersectionObserver for scroll-reveal animations
+  useEffect(() => {
+    const observerOptions = {
+      root: null,
+      rootMargin: '0px',
+      threshold: 0.1
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+        }
+      });
+    }, observerOptions);
+
+    const revealElements = document.querySelectorAll('.reveal-element');
+    revealElements.forEach((el) => observer.observe(el));
+
+    return () => {
+      revealElements.forEach((el) => observer.unobserve(el));
+    };
+  }, []);
+
   return (
     <div className="page-container">
       {/* SpaceX-Inspired Hero Section */}
-      <section className="spacex-hero" style={{ backgroundImage: `linear-gradient(to right, rgba(5, 7, 15, 0.95) 20%, rgba(5, 7, 15, 0.45) 60%, rgba(5, 7, 15, 0.95) 100%), url(${saturnImg})` }}>
+      <section 
+        className="spacex-hero" 
+        style={{ background: 'linear-gradient(to right, rgba(5, 7, 15, 0.95) 20%, rgba(5, 7, 15, 0.3) 60%, rgba(5, 7, 15, 0.95) 100%)' }}
+      >
+        {/* Real-time 3D Saturn Scene */}
+        <SaturnHeroCanvas />
+
         <div className="spacex-hero-content content-width">
-          <div className="spacex-hero-text">
+          <div className="spacex-hero-text reveal-element">
             <span className="spacex-tag">MISSION : BUILDING THE FUTURE OF WEB & AI</span>
             <h1 className="spacex-title">SATURN</h1>
+            <h6 className="spacex-title">TECHNOLOGY</h6>
+              
             <p className="spacex-subtitle">
               We engineer high-performance web, mobile, and AI solutions for global clients, powered by the next wave of elite engineering talent trained in Chennai, India.
             </p>
@@ -51,7 +85,7 @@ const Home = () => {
           </div>
           
           {/* Bottom HUD Stats Bar */}
-          <div className="spacex-stats-bar">
+          <div className="spacex-stats-bar reveal-element reveal-delay-2">
             <div className="spacex-stat-item">
               <span className="stat-label">HEADQUARTERS</span>
               <span className="stat-value">CHENNAI, INDIA</span>
@@ -73,7 +107,7 @@ const Home = () => {
       </section>
 
       {/* About Preview */}
-      <section className="about-preview-section">
+      <section className="about-preview-section reveal-element">
         <div className="content-width">
           <div className="glass-panel about-panel">
             <div className="about-panel-grid">
@@ -100,14 +134,18 @@ const Home = () => {
 
       {/* Services Overview */}
       <section className="content-width section-padding">
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 reveal-element">
           <h2 className="section-title">Our Capabilities</h2>
           <p className="section-desc">From concept to production-grade deployment, we build software that scales.</p>
         </div>
         
         <div className="services-grid">
           {services.map((service, index) => (
-            <div key={index} className="glass-panel glass-panel-hover service-card">
+            <div 
+              key={index} 
+              className={`glass-panel glass-panel-hover service-card reveal-element reveal-delay-${(index % 4) + 1}`}
+            >
+              <div className="card-number">{String(index + 1).padStart(2, '0')}</div>
               <div className="service-icon-box">{service.icon}</div>
               <h3 className="service-card-title">{service.title}</h3>
               <p className="service-card-desc">{service.desc}</p>
@@ -117,20 +155,22 @@ const Home = () => {
       </section>
 
       {/* Why Choose Saturn */}
-      <section className="why-choose-section">
+      <section className="why-choose-section reveal-element">
         <div className="content-width">
           <div className="why-grid">
             <div>
               <h2 className="section-title">Why Global Brands Work with Saturn</h2>
               <p className="section-desc-left">We provide the technical agility of a startup with the operational rigor of a mature consultancy.</p>
-              <div className="why-image-wrapper animate-float">
-                <img src={blackholeImg} alt="Accretion Disk Innovation" className="why-blackhole-image" />
+              
+              {/* Interactive 3D Blackhole accretion disk */}
+              <div className="why-image-wrapper">
+                <BlackholeCanvas />
               </div>
             </div>
             
             <div className="highlights-list">
               {highlights.map((item, index) => (
-                <div key={index} className="highlight-item">
+                <div key={index} className={`highlight-item reveal-element reveal-delay-${(index % 4) + 1}`}>
                   <div className="highlight-check">
                     <CheckCircle2 size={20} className="check-icon" />
                   </div>
@@ -147,14 +187,18 @@ const Home = () => {
 
       {/* Products & Innovation */}
       <section className="content-width section-padding">
-        <div className="text-center mb-12">
+        <div className="text-center mb-12 reveal-element">
           <h2 className="section-title">AI Products & Innovation</h2>
           <p className="section-desc">Our internal research lab designs SaaS tools that drive business automation.</p>
         </div>
         
         <div className="products-grid">
           {products.map((product, index) => (
-            <div key={index} className="glass-panel glass-panel-hover product-card">
+            <div 
+              key={index} 
+              className={`glass-panel glass-panel-hover product-card reveal-element reveal-delay-${index + 1}`}
+            >
+              <div className="card-number">{String(index + 1).padStart(2, '0')}</div>
               <div className="product-status-tag">
                 <span className={`status-dot ${product.status === 'Active Beta' ? 'active' : 'upcoming'}`}></span>
                 <span>{product.status}</span>
@@ -171,7 +215,7 @@ const Home = () => {
       </section>
 
       {/* Internship & Training Highlight */}
-      <section className="internship-highlight-section">
+      <section className="internship-highlight-section reveal-element">
         <div className="content-width">
           <div className="glass-panel training-highlight-panel">
             <div className="highlight-text">
@@ -190,7 +234,7 @@ const Home = () => {
       </section>
 
       {/* Final Call to Action */}
-      <section className="cta-section content-width text-center">
+      <section className="cta-section content-width text-center reveal-element">
         <div className="glass-panel cta-panel">
           <h2 className="cta-panel-title">Let's Build Your Next Digital Product</h2>
           <p className="cta-panel-desc">Partner with Saturn to transform your product ideas into secure, scalable, and responsive software systems.</p>

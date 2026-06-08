@@ -5,21 +5,21 @@ const About = () => {
   const founders = [
     {
       icon: <Code2 size={32} className="founder-icon" />,
-      name: "Siddharth Rajan",
+      name: "RajaRajaChozhan",
       role: "Founder & Chief of Technology",
-      bio: "Former systems architect at Silicon Valley scale-ups. Siddharth drives Saturn's technical blueprinting, AI agent research, and node microservices architecture."
+      bio: "Former systems architect at Silicon Valley scale-ups. RajaRajaChozhan drives Saturn's technical blueprinting, AI agent research, and node microservices architecture."
     },
     {
       icon: <Paintbrush size={32} className="founder-icon" />,
-      name: "Meera Krishnan",
+      name: "Harish K",
       role: "Co-Founder & Head of Product Design",
-      bio: "Award-winning designer focusing on cognitive interfaces and premium web experiences. Meera leads user research and design systems definition."
+      bio: "Award-winning designer focusing on cognitive interfaces and premium web experiences. Harish leads user research and design systems definition."
     },
     {
       icon: <LineChart size={32} className="founder-icon" />,
-      name: "Arjun Mehta",
+      name: "Pragadeesh",
       role: "Co-Founder & VP of Global Growth",
-      bio: "SaaS business scaling expert. Arjun connects Saturn's engineering ecosystem to international clients across North America, EMEA, and Southeast Asia."
+      bio: "SaaS business scaling expert. Pragadeesh connects Saturn's engineering ecosystem to international clients across North America, EMEA, and Southeast Asia."
     }
   ];
 
